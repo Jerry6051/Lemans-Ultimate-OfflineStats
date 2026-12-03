@@ -1,4 +1,3 @@
-// 用真实成绩文件（车手名已匿名化）测试解析
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
@@ -95,7 +94,6 @@ describe("正赛（富士）", () => {
   });
 
   it("第一圈从发车开始算", () => {
-    // Driver 22 第一圈无效，靠 XML 里的发车时间重建
     const e = entry(s, "Driver 22");
     const lap1 = e.lapList[0];
     assert.equal(lap1.lapTime, null);

@@ -1,4 +1,3 @@
-// 使用 Node 自带的 SQLite（node:sqlite，Node 22.13+），不需要编译原生模块
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -16,11 +15,11 @@ CREATE TABLE IF NOT EXISTS files (
 CREATE TABLE IF NOT EXISTS sessions (
   id                  INTEGER PRIMARY KEY,
   file_id             INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE,
-  session_type        TEXT NOT NULL,   -- Practice1 / Qualify / Warmup / Race ...
-  started_at          INTEGER,         -- unix 秒
-  event_started_at    INTEGER,         -- 同一个活动（排位 + 正赛）共用
+  session_type        TEXT NOT NULL,
+  started_at          INTEGER,
+  event_started_at    INTEGER,
   time_string         TEXT,
-  setting             TEXT,            -- Multiplayer / Offline
+  setting             TEXT,
   server_name         TEXT,
   track_venue         TEXT,
   track_course        TEXT,
@@ -31,13 +30,12 @@ CREATE TABLE IF NOT EXISTS sessions (
   most_laps_completed INTEGER
 );
 
--- 每台车在一个 session 里的成绩
 CREATE TABLE IF NOT EXISTS entries (
   id             INTEGER PRIMARY KEY,
   session_id     INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
   name           TEXT NOT NULL,
   is_me          INTEGER NOT NULL DEFAULT 0,
-  drivers        TEXT,               -- JSON 数组，所有开过这台车的人
+  drivers        TEXT,
   car_type       TEXT,
   car_class      TEXT,
   car_number     TEXT,
@@ -53,7 +51,7 @@ CREATE TABLE IF NOT EXISTS entries (
   finish_status  TEXT,
   finish_time    REAL,
   dnf_reason     TEXT,
-  aids           TEXT                -- JSON 数组
+  aids           TEXT
 );
 
 CREATE TABLE IF NOT EXISTS laps (
@@ -64,8 +62,8 @@ CREATE TABLE IF NOT EXISTS laps (
   is_me          INTEGER NOT NULL DEFAULT 0,
   position       INTEGER,
   start_et       REAL,
-  lap_time       REAL,               -- 官方圈速，无效圈为 NULL
-  raw_time       REAL,               -- 实际用时（含无效圈）
+  lap_time       REAL,
+  raw_time       REAL,
   valid          INTEGER NOT NULL,
   s1 REAL, s2 REAL, s3 REAL,
   top_speed      REAL,
@@ -93,7 +91,6 @@ CREATE INDEX IF NOT EXISTS idx_events_session ON events(session_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_started ON sessions(started_at);
 `;
 
-// 旧版本建的数据库缺的列，启动时自动补上
 const MIGRATIONS: [table: string, column: string, type: string][] = [
   ["sessions", "event_started_at", "INTEGER"],
   ["entries", "grid_pos", "INTEGER"],

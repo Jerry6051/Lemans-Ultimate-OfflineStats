@@ -4,9 +4,9 @@
 
 Keeps a history of every practice, qualifying and race session you drive in **Le Mans Ultimate**, and lets you browse lap times, position changes and personal bests in a web page that **works offline**: on your phone with no network, or as a single exported HTML file.
 
-![Offline on a phone](docs/screenshot-mobile.png)
+![On a phone](docs/screenshot-mobile.en.png)
 
-> A community tool. Not affiliated with Motorsport Games or Studio 397. The UI is currently in Chinese; translations are welcome.
+> A community tool. Not affiliated with Motorsport Games or Studio 397.
 
 ## Features
 
@@ -17,6 +17,9 @@ Keeps a history of every practice, qualifying and race session you drive in **Le
 - **Offline**: installable PWA, data cached in the browser
 - **Export**: one command builds a self-contained HTML file
 - **Driver swaps**: each lap is attributed to whoever was driving
+- **English / Chinese UI**: switch with the button in the top-right corner; your choice is remembered, and the first visit follows your browser language
+
+![On a desktop](docs/screenshot-desktop.en.png)
 
 ## Quick start
 
@@ -29,7 +32,11 @@ npm install
 cp config.example.json config.json
 ```
 
-Edit `config.json`: set `resultsDir` to your `Le Mans Ultimate\UserData\Log\Results` folder and `playerNames` to your in-game name(s). In multiplayer results every car is marked as a player, so your name is the only way to find your car.
+Edit `config.json`:
+
+- `resultsDir`: your `Le Mans Ultimate\UserData\Log\Results` folder (write `\` as `\\` in JSON)
+- `playerNames`: your in-game name(s). In multiplayer results every car is marked as a player, so your name is the only way to find your car.
+- `language`: language of the command-line messages, `auto` (follow the system), `en` or `zh`. The web page has its own switch.
 
 ```bash
 npm start
@@ -68,6 +75,8 @@ npm run typecheck
 ```
 
 All statistics are computed in the browser from one dataset (`src/dataset.ts`), so online, offline and exported modes share the same code (`public/app.js`).
+
+UI text lives in `public/i18n.js`; command-line text in `src/i18n.ts`. When you add or change text, add the same key to both `en` and `zh`; a test checks that the two match. More languages are welcome.
 
 ## License
 

@@ -6,7 +6,6 @@ import { parseResultsXml } from "./parser.ts";
 
 export type ImportResult = "imported" | "updated" | "skipped";
 
-/** 导入一个成绩文件。同名且内容没变就跳过；内容变了（比如游戏还在写）就重新导入。 */
 export function importFile(db: DB, path: string, playerNames: string[]): ImportResult {
   const content = readFileSync(path, "utf8");
   const hash = createHash("sha1").update(content).digest("hex");
@@ -17,7 +16,7 @@ export function importFile(db: DB, path: string, playerNames: string[]): ImportR
     | undefined;
   if (existing && existing.file_hash === hash) return "skipped";
 
-  const sessions = parseResultsXml(content); // 解析失败直接抛错，不会写一半
+  const sessions = parseResultsXml(content);
   const me = new Set(playerNames.map((n) => n.trim().toLowerCase()));
   const isMe = (n: string | null) => (n && me.has(n.trim().toLowerCase()) ? 1 : 0);
 
@@ -79,7 +78,6 @@ export function importFile(db: DB, path: string, playerNames: string[]): ImportR
   return existing ? "updated" : "imported";
 }
 
-/** 导入一个文件，或者一个文件夹里所有的 .xml */
 export function importPath(db: DB, path: string, playerNames: string[], log = console.log) {
   const files = statSync(path).isDirectory()
     ? readdirSync(path).filter((f) => f.toLowerCase().endsWith(".xml")).sort().map((f) => join(path, f))

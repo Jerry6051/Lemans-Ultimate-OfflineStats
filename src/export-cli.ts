@@ -1,12 +1,10 @@
-// 导出单个 HTML 文件
-//   npm run export                 -> export/LMU-records-日期.html
-//   npm run export -- 路径.html     -> 指定输出位置
 import { mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { loadConfig, ROOT } from "./config.ts";
 import { buildDataset } from "./dataset.ts";
 import { openDb } from "./db.ts";
 import { buildExportHtml } from "./export.ts";
+import { t } from "./i18n.ts";
 
 const config = loadConfig();
 const db = openDb(config.dbPath);
@@ -19,4 +17,4 @@ mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, buildExportHtml(JSON.stringify(dataset)));
 
 const kb = Math.round(statSync(out).size / 1024);
-console.log(`已导出 ${dataset.sessions.length} 个 session -> ${out}（${kb} KB）`);
+console.log(t("exported", { count: dataset.sessions.length, path: out, kb }));

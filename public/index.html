@@ -1,34 +1,31 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LMU 记录">
-<title>LMU 比赛记录</title>
-<!--inline:start-->
+<meta name="apple-mobile-web-app-title" content="LMU Stats">
+<title>LMU Offline Stats</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script src="vendor/chart.umd.min.js"></script>
-<!--inline:end-->
 </head>
 <body>
 <header>
-  <h1>🏁 LMU 记录</h1>
+  <h1 id="appTitle">🏁 LMU</h1>
   <nav>
-    <a href="#/" data-nav="home">比赛</a>
-    <a href="#/bests" data-nav="bests">最快圈</a>
+    <a href="#/" data-nav="home" data-i18n="navSessions"></a>
+    <a href="#/bests" data-nav="bests" data-i18n="navBests"></a>
   </nav>
+  <button id="langToggle" class="lang" type="button"></button>
 </header>
 <div id="status"></div>
-<main id="app">加载中…</main>
-<!--data-->
-<!--inline-app:start-->
+<main id="app"></main>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
-<!--inline-app:end-->
 </body>
 </html>

@@ -1,6 +1,3 @@
-// 把数据库整理成一份完整的数据集（JSON）。
-// 网页端所有统计都从这份数据算出来，所以同一份数据既能在线同步、存进浏览器离线看，
-// 也能直接嵌进导出的单个 HTML 文件里。
 import { createHash } from "node:crypto";
 import type { DB } from "./db.ts";
 
@@ -11,8 +8,8 @@ export interface DatasetLap {
   driver: string | null;
   me: boolean;
   pos: number | null;
-  time: number | null;     // 官方圈速；无效圈为 null
-  raw: number | null;      // 实际用时（含无效圈）
+  time: number | null;
+  raw: number | null;
   valid: boolean;
   s1: number | null;
   s2: number | null;
@@ -39,7 +36,6 @@ export interface DatasetEntry {
   status: string | null;
   finishTime: number | null;
   dnfReason: string | null;
-  /** 只有你的车带每圈明细，别人的车只要汇总，数据量小很多 */
   lapList?: DatasetLap[];
 }
 
@@ -74,7 +70,6 @@ export interface Dataset {
   sessions: DatasetSession[];
 }
 
-/** 数据有没有变：导入 / 更新 / 改名字都会让它变 */
 export function datasetVersion(db: DB, playerNames: string[]): string {
   const row = db.prepare("SELECT COUNT(*) AS n, MAX(id) AS maxId, SUM(imported_at) AS t FROM files").get() as {
     n: number;

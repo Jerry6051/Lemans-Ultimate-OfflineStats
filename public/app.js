@@ -1,17 +1,11 @@
-// LMU 比赛记录 · 网页端
-// 所有页面都从一份完整数据（dataset）算出来。数据来源有三种：
-//   1. 导出的单文件 HTML：数据直接嵌在页面里（window.__LMU_DATA__）
-//   2. 在线：从电脑上的服务器 /api/data 同步，并存进浏览器（IndexedDB）
-//   3. 离线：连不上服务器时，用浏览器里存的上一份数据
 "use strict";
 
 const $app = document.getElementById("app");
 const $status = document.getElementById("status");
 let DATA = null;
-let SOURCE = { mode: "loading" }; // embedded | online | offline | none
+let SOURCE = { mode: "loading" };
 let charts = [];
 
-// ---------- 存储（IndexedDB，容量比 localStorage 大得多） ----------
 const store = {
   db: null,
   open() {
@@ -43,13 +37,12 @@ const store = {
   },
 };
 
-// ---------- 加载 / 同步 ----------
 async function fetchJson(url, timeoutMs) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
-    if (!res.ok) throw new Error("服务器返回 " + res.status);
+    if (!res.ok) throw new Error(t("serverStatus", { status: res.status }));
     return await res.json();
   } finally {
     clearTimeout(timer);
@@ -69,7 +62,7 @@ async function sync() {
     try {
       await store.set("dataset", { data: DATA, syncedAt });
     } catch (e) {
-      console.warn("保存到浏览器失败", e);
+      console.warn(t("saveFailed"), e);
     }
     return changed;
   } catch (e) {
@@ -89,7 +82,6 @@ async function start() {
     route();
     return;
   }
-  // 先用浏览器里存的数据马上显示，再去服务器同步
   try {
     const cached = await store.get("dataset");
     if (cached) {
@@ -98,7 +90,7 @@ async function start() {
       route();
     }
   } catch (e) {
-    console.warn("读取浏览器缓存失败", e);
+    console.warn(t("readCacheFailed"), e);
   }
   const changed = await sync();
   if (changed || !DATA || SOURCE.mode === "none") route();
@@ -106,9 +98,8 @@ async function start() {
 }
 
 function registerServiceWorker() {
-  // 只有 HTTPS 或 localhost 才能用 Service Worker（断网时打开页面靠它）
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register("sw.js").catch((e) => console.warn("Service Worker 注册失败", e));
+    navigator.serviceWorker.register("sw.js").catch((e) => console.warn(t("swFailed"), e));
   }
 }
 
@@ -116,16 +107,16 @@ function renderStatus() {
   const s = SOURCE;
   let html = "";
   if (s.mode === "embedded") {
-    html = `<span>📄 导出文件 · 生成于 ${fmtDate(DATA.generatedAt)}</span>`;
+    html = `<span>${t("exportedFile", { date: fmtDate(DATA.generatedAt) })}</span>`;
   } else if (s.syncing && s.mode !== "online") {
-    html = `<span>同步中…</span>`;
+    html = `<span>${t("syncing")}</span>`;
   } else if (s.mode === "online") {
-    html = `<span class="dot" style="background:var(--good)"></span><span>已同步 · ${fmtDate(s.syncedAt)}</span>`;
-    if (!window.isSecureContext) html += `<span class="hint">· 不是 HTTPS，断网后打不开这个页面（见 README 的离线说明）</span>`;
+    html = `<span class="dot" style="background:var(--good)"></span><span>${t("synced", { date: fmtDate(s.syncedAt) })}</span>`;
+    if (!window.isSecureContext) html += `<span class="hint">${t("notHttps")}</span>`;
   } else if (s.mode === "offline") {
-    html = `<span class="dot" style="background:var(--warn)"></span><span>离线 · 显示的是 ${fmtDate(s.syncedAt)} 同步的数据</span><button onclick="resync()">重新同步</button>`;
+    html = `<span class="dot" style="background:var(--warn)"></span><span>${t("offline", { date: fmtDate(s.syncedAt) })}</span><button onclick="resync()">${t("syncNow")}</button>`;
   } else if (s.mode === "none") {
-    html = `<span class="dot" style="background:var(--bad)"></span><span>连不上服务器</span><button onclick="resync()">重试</button>`;
+    html = `<span class="dot" style="background:var(--bad)"></span><span>${t("noServer")}</span><button onclick="resync()">${t("retry")}</button>`;
   }
   $status.innerHTML = html;
 }
@@ -140,17 +131,16 @@ window.resync = async () => {
     syncing = false;
   }
 };
-// 自动同步：回到页面时、网络恢复时、页面开着时每 30 秒（没变化只传一个版本号）
 document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && resync());
 window.addEventListener("online", () => resync());
 setInterval(() => document.visibilityState === "visible" && resync(), 30000);
 
-// ---------- 格式化 ----------
-const SESSION_NAMES = { Practice: "练习", Qualify: "排位", Warmup: "热身", Race: "正赛" };
-function sessionTag(t) {
-  const base = t.replace(/\d+$/, ""), n = t.match(/\d+$/)?.[0] ?? "";
+const SESSION_KEYS = { Practice: "practice", Qualify: "qualify", Warmup: "warmup", Race: "race" };
+function sessionTag(type) {
+  const base = type.replace(/\d+$/, ""), n = type.match(/\d+$/)?.[0] ?? "";
   const cls = base === "Race" ? "race" : base === "Qualify" ? "qual" : "";
-  return `<span class="tag ${cls}">${SESSION_NAMES[base] ?? esc(base)}${n && n !== "1" ? " " + n : ""}</span>`;
+  const name = SESSION_KEYS[base] ? t(SESSION_KEYS[base]) : esc(base);
+  return `<span class="tag ${cls}">${name}${n && n !== "1" ? " " + n : ""}</span>`;
 }
 function fmtTime(s) {
   if (s == null || !isFinite(s)) return "—";
@@ -172,26 +162,29 @@ function gapText(e, leader) {
   if (!leader) return "";
   if (e === leader) return "—";
   if (e.status === "DNF" || e.status === "DQ") return "";
-  if (e.laps < leader.laps) return `+${leader.laps - e.laps} 圈`;
+  if (e.laps < leader.laps) {
+    const n = leader.laps - e.laps;
+    return t(n === 1 ? "gapLap" : "gapLaps", { n });
+  }
   if (e.finishTime != null && leader.finishTime != null) return "+" + fmtTime(e.finishTime - leader.finishTime);
   return "";
 }
 function finishText(e) {
-  const map = { "Finished Normally": "", DNF: "退赛", DQ: "取消资格", None: "" };
+  const map = { "Finished Normally": "", DNF: t("dnf"), DQ: t("dq"), None: "" };
   return esc(map[e.status] ?? e.status ?? "") + (e.dnfReason && e.dnfReason !== "DNF" ? " · " + esc(e.dnfReason) : "");
 }
-const EVENT_NAMES = { TrackLimits: "压线", Incident: "碰撞", Damage: "损坏", Penalty: "处罚" };
-const settingText = (s) => (s === "Multiplayer" ? "联机" : "单机");
+const EVENT_KEYS = { TrackLimits: "evTrackLimits", Incident: "evIncident", Damage: "evDamage", Penalty: "evPenalty" };
+const eventName = (type) => (EVENT_KEYS[type] ? t(EVENT_KEYS[type]) : esc(type));
+const settingText = (s) => (s === "Multiplayer" ? t("online") : t("single"));
 
-// ---------- 从数据集算统计 ----------
 const meOf = (s) => s.entries.find((e) => e.me);
 const myLaps = (s) => (meOf(s)?.lapList ?? []).filter((l) => l.me);
 const sessionById = (id) => DATA.sessions.find((s) => s.id === id);
 const involvesMe = (s, ev) => ev.me || (meOf(s)?.drivers ?? []).some((n) => ev.text.includes(n));
 
 function myBest(s) {
-  const t = myLaps(s).filter((l) => l.valid).map((l) => l.time);
-  return t.length ? Math.min(...t) : null;
+  const times = myLaps(s).filter((l) => l.valid).map((l) => l.time);
+  return times.length ? Math.min(...times) : null;
 }
 
 function computeStats() {
@@ -214,7 +207,6 @@ function computeStats() {
   return st;
 }
 
-/** 按 赛道 + 车型 的个人最快有效圈 */
 function computeBests() {
   const map = new Map();
   for (const s of DATA.sessions) {
@@ -237,8 +229,8 @@ function computeProgress(track, car) {
   return DATA.sessions
     .filter((s) => s.track === track && meOf(s)?.car === car)
     .map((s) => {
-      const t = myLaps(s).filter((l) => l.valid).map((l) => l.time);
-      return t.length ? { s, best: Math.min(...t), avg: t.reduce((a, b) => a + b, 0) / t.length } : null;
+      const times = myLaps(s).filter((l) => l.valid).map((l) => l.time);
+      return times.length ? { s, best: Math.min(...times), avg: times.reduce((a, b) => a + b, 0) / times.length } : null;
     })
     .filter(Boolean)
     .sort((a, b) => (a.s.startedAt ?? 0) - (b.s.startedAt ?? 0));
@@ -251,9 +243,7 @@ function siblingsOf(s) {
     .sort((a, b) => (a.startedAt ?? 0) - (b.startedAt ?? 0));
 }
 
-// ---------- 图表 ----------
 const axisStyle = { ticks: { color: "#8b919e", maxRotation: 0, autoSkipPadding: 8 }, grid: { color: "#262a33" } };
-/** 名次轴：P1、整数间隔、最后一个是车数，比如 1 5 10 15 20 */
 function positionTicks(maxPos) {
   const step = maxPos <= 10 ? 1 : maxPos <= 30 ? 5 : maxPos <= 60 ? 10 : 20;
   const ticks = [1];
@@ -268,29 +258,28 @@ function lineChart(canvasId, config) {
   charts.push(new Chart(el, { type: "line", ...config, options: { maintainAspectRatio: false, ...config.options } }));
 }
 
-// ---------- 页面 ----------
 function emptyState() {
   if (SOURCE.mode === "none") {
-    return `<div class="card warn"><b>连不上电脑上的服务器</b><p class="dim">这个设备上也还没有同步过的数据。确认电脑上运行着 <code>npm start</code>，并且手机和电脑在同一个网络里。</p></div>`;
+    return `<div class="card warn"><b>${t("emptyNoServerTitle")}</b><p class="dim">${t("emptyNoServerBody")}</p></div>`;
   }
-  return `<div class="card">还没有成绩。去游戏里跑一场，电脑上的服务器会自动导入。</div>`;
+  return `<div class="card">${t("emptyNoResults")}</div>`;
 }
 
 function home() {
   if (!DATA) return void ($app.innerHTML = emptyState());
   const st = computeStats();
   const noMe = DATA.playerNames.length === 0
-    ? `<div class="card warn">电脑上的 <code>config.json</code> 还没填 <code>playerNames</code>，所以认不出哪台车是你的。</div>` : "";
+    ? `<div class="card warn">${t("noPlayerNames")}</div>` : "";
   $app.innerHTML = `${noMe}
     <div class="stats">
-      <div class="stat"><b>${st.sessions}</b><span>参加的 session</span></div>
-      <div class="stat"><b>${st.laps}</b><span>跑完的圈</span></div>
-      <div class="stat"><b>${st.km.toFixed(1)} km</b><span>总里程</span></div>
-      <div class="stat"><b>${st.invalid}</b><span>无效圈</span></div>
-      <div class="stat"><b>${st.trackLimits}</b><span>压线判罚</span></div>
-      <div class="stat"><b>${st.incidents}</b><span>碰撞</span></div>
+      <div class="stat"><b>${st.sessions}</b><span>${t("statSessions")}</span></div>
+      <div class="stat"><b>${st.laps}</b><span>${t("statLaps")}</span></div>
+      <div class="stat"><b>${st.km.toFixed(1)} km</b><span>${t("statKm")}</span></div>
+      <div class="stat"><b>${st.invalid}</b><span>${t("statInvalid")}</span></div>
+      <div class="stat"><b>${st.trackLimits}</b><span>${t("statTrackLimits")}</span></div>
+      <div class="stat"><b>${st.incidents}</b><span>${t("statIncidents")}</span></div>
     </div>
-    <h2 class="sub" style="margin:0 0 8px">全部比赛（${DATA.sessions.length}）</h2>
+    <h2 class="sub" style="margin:0 0 8px">${t("allSessions", { n: DATA.sessions.length })}</h2>
     ${DATA.sessions.length ? "" : emptyState()}
     <div class="list">${DATA.sessions.map((s) => {
       const me = meOf(s);
@@ -308,7 +297,7 @@ function home() {
 
 function sessionView(id) {
   const s = DATA && sessionById(id);
-  if (!s) return void ($app.innerHTML = `<a class="back" href="#/">← 返回</a><div class="card">找不到这场比赛。</div>`);
+  if (!s) return void ($app.innerHTML = `<a class="back" href="#/">${t("back")}</a><div class="card">${t("sessionNotFound")}</div>`);
   const me = meOf(s);
   const laps = me?.lapList ?? [];
   const mine = laps.filter((l) => l.me);
@@ -317,25 +306,25 @@ function sessionView(id) {
   const isRace = s.entries.some((e) => e.grid != null);
   const leader = s.entries.find((e) => e.pos === 1);
   const sibs = siblingsOf(s);
-  const lapTag = (l) => (l.valid ? "" : l.raw != null ? '<span class="tag bad">无效</span>' : '<span class="tag">未完成</span>');
+  const lapTag = (l) => (l.valid ? "" : l.raw != null ? `<span class="tag bad">${t("tagInvalid")}</span>` : `<span class="tag">${t("tagIncomplete")}</span>`);
 
-  $app.innerHTML = `<a class="back" href="#/">← 返回</a>
+  $app.innerHTML = `<a class="back" href="#/">${t("back")}</a>
     <h1 class="title">${esc(s.track)} ${sessionTag(s.type)}</h1>
-    <div class="sub">${fmtDate(s.startedAt)} · ${settingText(s.setting)}${s.server ? " · " + esc(s.server) : ""} · 游戏版本 ${esc(s.gameVersion)}</div>
+    <div class="sub">${fmtDate(s.startedAt)} · ${settingText(s.setting)}${s.server ? " · " + esc(s.server) : ""} · ${t("gameVersion", { v: esc(s.gameVersion) })}</div>
     ${sibs.length > 1 ? `<div class="siblings">${sibs.map((x) => {
       const p = meOf(x)?.pos;
       return x.id === s.id ? `<b>${sessionTag(x.type)} P${p ?? "—"}</b>` : `<a href="#/session/${x.id}">${sessionTag(x.type)} <span class="dim">P${p ?? "—"}</span></a>`;
     }).join('<span class="dim">→</span>')}</div>` : ""}
     <div style="height:12px"></div>
     ${me ? `<div class="stats">
-      <div class="stat"><b>P${me.pos ?? "—"}${posChange(me.grid, me.pos)}</b><span>${me.grid != null ? `起跑 P${me.grid} · ` : ""}组别 P${me.classPos ?? "—"}</span></div>
-      <div class="stat"><b class="${best != null ? "best" : ""}">${fmtTime(best)}</b><span>我的最快有效圈</span></div>
-      <div class="stat"><b>${done.length}</b><span>我跑完的圈</span></div>
-      <div class="stat"><b style="font-size:15px">${esc(me.car)}</b><span>车号 #${esc(me.number)} · ${esc(me.team)}</span></div>
+      <div class="stat"><b>P${me.pos ?? "—"}${posChange(me.grid, me.pos)}</b><span>${me.grid != null ? t("startedFrom", { grid: me.grid }) : ""}${t("classPos", { pos: me.classPos ?? "—" })}</span></div>
+      <div class="stat"><b class="${best != null ? "best" : ""}">${fmtTime(best)}</b><span>${t("myBestLap")}</span></div>
+      <div class="stat"><b>${done.length}</b><span>${t("myLapsDone")}</span></div>
+      <div class="stat"><b style="font-size:15px">${esc(me.car)}</b><span>${t("carNumber", { n: esc(me.number) })} · ${esc(me.team)}</span></div>
     </div>
-    ${done.length >= 2 ? `<div class="card"><h2>每圈用时（红点 = 无效圈）</h2><div class="chart"><canvas id="lapChart"></canvas></div></div>` : ""}
-    ${isRace && laps.length ? `<div class="card"><h2>名次变化</h2><div class="chart small"><canvas id="posChart"></canvas></div></div>` : ""}
-    <div class="card"><h2>我的圈速</h2><table><thead><tr><th>圈</th><th>用时</th><th>S1</th><th>S2</th><th>S3</th><th class="hide-sm">极速</th><th class="hide-sm">胎</th><th class="hide-sm">名次</th><th></th></tr></thead><tbody>
+    ${done.length >= 2 ? `<div class="card"><h2>${t("lapChartTitle")}</h2><div class="chart"><canvas id="lapChart"></canvas></div></div>` : ""}
+    ${isRace && laps.length ? `<div class="card"><h2>${t("posChartTitle")}</h2><div class="chart small"><canvas id="posChart"></canvas></div></div>` : ""}
+    <div class="card"><h2>${t("myLapsTitle")}</h2><table><thead><tr><th>${t("colLap")}</th><th>${t("colTime")}</th><th>S1</th><th>S2</th><th>S3</th><th class="hide-sm">${t("colTop")}</th><th class="hide-sm">${t("colTyre")}</th><th class="hide-sm">${t("colPos")}</th><th></th></tr></thead><tbody>
       ${laps.map((l) => `<tr${l.me ? "" : ' class="dim"'}>
         <td class="num">${l.num}</td>
         <td class="num ${l.valid ? (l.time === best ? "best" : "") : l.raw != null ? "invalid" : "dim"}">${fmtTime(l.raw)}</td>
@@ -343,10 +332,10 @@ function sessionView(id) {
         <td class="num hide-sm">${l.top ? l.top.toFixed(1) : "—"}</td>
         <td class="hide-sm">${esc(l.tyre ?? "")}</td>
         <td class="num hide-sm">${l.pos ?? ""}</td>
-        <td>${lapTag(l)}${l.pit ? ' <span class="tag">进站</span>' : ""}${l.me ? "" : ` <span class="sub">${esc(l.driver)}</span>`}</td></tr>`).join("")}
-    </tbody></table></div>` : `<div class="card warn">这场里没有找到你的车。检查电脑上 config.json 的 playerNames。</div>`}
-    <div class="card"><h2>成绩表（${s.entries.length} 台车）</h2><table><thead><tr>
-      <th>名次</th>${isRace ? '<th class="hide-sm">起跑</th>' : ""}<th>车手</th><th class="hide-sm">圈数</th>${isRace ? "<th>差距</th>" : ""}<th>最快圈</th><th class="hide-sm">进站</th><th class="hide-sm"></th></tr></thead><tbody>
+        <td>${lapTag(l)}${l.pit ? ` <span class="tag">${t("tagPit")}</span>` : ""}${l.me ? "" : ` <span class="sub">${esc(l.driver)}</span>`}</td></tr>`).join("")}
+    </tbody></table></div>` : `<div class="card warn">${t("noMyCar")}</div>`}
+    <div class="card"><h2>${t("resultsTitle", { n: s.entries.length })}</h2><table><thead><tr>
+      <th>${t("colPos")}</th>${isRace ? `<th class="hide-sm">${t("colGrid")}</th>` : ""}<th>${t("colDriver")}</th><th class="hide-sm">${t("colLaps")}</th>${isRace ? `<th>${t("colGap")}</th>` : ""}<th>${t("colBest")}</th><th class="hide-sm">${t("colPits")}</th><th class="hide-sm"></th></tr></thead><tbody>
       ${s.entries.map((e) => `<tr${e.me ? ' class="me"' : ""}>
         <td class="num">${e.pos ?? "—"}${isRace ? posChange(e.grid, e.pos) : ""}</td>
         ${isRace ? `<td class="num dim hide-sm">${e.grid ?? ""}</td>` : ""}
@@ -357,8 +346,8 @@ function sessionView(id) {
         <td class="num hide-sm">${e.pitstops || ""}</td>
         <td class="dim hide-sm">${finishText(e)}</td></tr>`).join("")}
     </tbody></table></div>
-    <div class="card"><h2>判罚和事故</h2>
-      <label class="toggle"><input type="checkbox" id="allEvents"> 显示所有人的（共 ${s.events.length} 条）</label>
+    <div class="card"><h2>${t("eventsTitle")}</h2>
+      <label class="toggle"><input type="checkbox" id="allEvents"> ${t("showAllEvents", { n: s.events.length })}</label>
       <div id="eventList"></div></div>`;
 
   const renderEvents = (all) => {
@@ -366,9 +355,9 @@ function sessionView(id) {
     document.getElementById("eventList").innerHTML = list.length ? `<table><tbody>${list.map((ev) => `
       <tr${involvesMe(s, ev) ? ' class="me"' : ""}>
         <td class="num dim hide-sm">${ev.et != null ? fmtTime(ev.et) : ""}</td>
-        <td><span class="tag">${EVENT_NAMES[ev.type] ?? esc(ev.type)}</span></td>
-        <td>${esc(ev.driver)}${ev.lap != null ? ` <span class="sub">第 ${ev.lap + 1} 圈</span>` : ""}<div class="sub" style="white-space:normal">${esc(ev.text)}</div></td></tr>`).join("")}
-      </tbody></table>` : '<span class="dim">没有和你有关的记录 👍</span>';
+        <td><span class="tag">${eventName(ev.type)}</span></td>
+        <td>${esc(ev.driver)}${ev.lap != null ? ` <span class="sub">${t("lapN", { n: ev.lap + 1 })}</span>` : ""}<div class="sub" style="white-space:normal">${esc(ev.text)}</div></td></tr>`).join("")}
+      </tbody></table>` : `<span class="dim">${t("noEventsMine")}</span>`;
   };
   renderEvents(false);
   document.getElementById("allEvents").onchange = (e) => renderEvents(e.target.checked);
@@ -385,7 +374,7 @@ function sessionView(id) {
   if (isRace && laps.length) {
     const maxPos = Math.max(s.entries.length, me.grid ?? 1, ...laps.map((l) => l.pos ?? 1));
     lineChart("posChart", {
-      data: { labels: ["发车", ...laps.map((l) => "L" + l.num)], datasets: [{
+      data: { labels: [t("gridLabel"), ...laps.map((l) => "L" + l.num)], datasets: [{
         data: [me.grid, ...laps.map((l) => l.pos)], borderColor: "#22c55e", stepped: true, pointRadius: 3 }] },
       options: { layout: { padding: { top: 6, bottom: 2 } }, clip: false,
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => "P" + c.raw } } },
@@ -400,7 +389,7 @@ function sessionView(id) {
 function bestsView() {
   if (!DATA) return void ($app.innerHTML = emptyState());
   const rows = computeBests();
-  $app.innerHTML = `<p class="sub" style="margin-top:0">按「赛道 + 车型」统计，只算有效圈。点一行看进步曲线。</p>
+  $app.innerHTML = `<p class="sub" style="margin-top:0">${t("bestsHint")}</p>
     ${rows.length ? `<div class="list">${rows.map((b) => `
       <a class="row" href="#/progress/${encodeURIComponent(b.track)}/${encodeURIComponent(b.car)}">
         <div class="main">
@@ -411,9 +400,9 @@ function bestsView() {
         <div class="right">
           <div class="best num" style="font-size:19px">${fmtTime(b.best)}</div>
           <div class="sub">${fmtDate(b.startedAt).slice(0, 10)}</div>
-          <div class="sub">${b.validLaps} 个有效圈 · ${b.sessions.size} 次</div>
+          <div class="sub">${t("bestsMeta", { laps: b.validLaps, n: b.sessions.size })}</div>
         </div></a>`).join("")}</div>`
-      : `<div class="card">还没有有效圈。跑一圈不压线的就有了 😄</div>`}`;
+      : `<div class="card">${t("noValidLaps")}</div>`}`;
 }
 
 function progressView(track, car) {
@@ -421,29 +410,28 @@ function progressView(track, car) {
   const pts = computeProgress(track, car);
   const best = pts.length ? Math.min(...pts.map((p) => p.best)) : null;
   const gain = pts.length >= 2 ? pts[0].best - best : null;
-  $app.innerHTML = `<a class="back" href="#/bests">← 最快圈</a>
+  $app.innerHTML = `<a class="back" href="#/bests">${t("backToBests")}</a>
     <h1 class="title">${esc(track)}</h1><div class="sub">${esc(car)}</div>
     <div class="stats" style="margin-top:12px">
-      <div class="stat"><b class="best">${fmtTime(best)}</b><span>最快圈</span></div>
-      ${gain != null ? `<div class="stat"><b style="color:${gain > 0 ? "var(--good)" : "inherit"}">−${gain.toFixed(3)}s</b><span>比第一次快了</span></div>` : ""}
+      <div class="stat"><b class="best">${fmtTime(best)}</b><span>${t("bestLap")}</span></div>
+      ${gain != null ? `<div class="stat"><b style="color:${gain > 0 ? "var(--good)" : "inherit"}">−${gain.toFixed(3)}s</b><span>${t("improvement")}</span></div>` : ""}
     </div>
-    ${pts.length >= 2 ? `<div class="card"><h2>每次的最快圈 / 平均圈速</h2><div class="chart"><canvas id="progChart"></canvas></div></div>`
-      : `<div class="card dim">在这条赛道用这台车再跑一次，就能画出进步曲线。</div>`}
-    <div class="card"><h2>${pts.length} 次 session</h2><div class="list">${[...pts].reverse().map((p) => `
+    ${pts.length >= 2 ? `<div class="card"><h2>${t("progressChartTitle")}</h2><div class="chart"><canvas id="progChart"></canvas></div></div>`
+      : `<div class="card dim">${t("progressNeedMore")}</div>`}
+    <div class="card"><h2>${t("sessionsCount", { n: pts.length })}</h2><div class="list">${[...pts].reverse().map((p) => `
       <a class="row" href="#/session/${p.s.id}">${sessionTag(p.s.type)}<span class="main sub">${fmtDate(p.s.startedAt)}</span>
         <span class="num ${p.best === best ? "best" : ""}">${fmtTime(p.best)}</span></a>`).join("")}</div></div>`;
   if (pts.length >= 2) {
     lineChart("progChart", {
       data: { labels: pts.map((p) => fmtDate(p.s.startedAt).slice(5, 16)), datasets: [
-        { label: "最快圈", data: pts.map((p) => p.best), borderColor: "#a855f7" },
-        { label: "平均", data: pts.map((p) => p.avg), borderColor: "#8b919e", borderDash: [4, 4] }] },
+        { label: t("legendBest"), data: pts.map((p) => p.best), borderColor: "#a855f7" },
+        { label: t("legendAvg"), data: pts.map((p) => p.avg), borderColor: "#8b919e", borderDash: [4, 4] }] },
       options: { plugins: { tooltip: { callbacks: { label: (c) => c.dataset.label + " " + fmtTime(c.raw) } }, legend: { labels: { color: "#8b919e" } } },
         scales: { y: { ...axisStyle, ticks: { ...axisStyle.ticks, callback: (v) => fmtTime(v) } }, x: { ...axisStyle, grid: { display: false } } } },
     });
   }
 }
 
-// ---------- 路由（用 # 路由，导出成本地文件也能用） ----------
 function route(opts = {}) {
   const y = window.scrollY;
   charts.forEach((c) => c.destroy());
@@ -459,10 +447,16 @@ function route(opts = {}) {
     else home();
   } catch (e) {
     console.error(e);
-    $app.innerHTML = `<div class="card warn">出错了：${esc(e.message)}</div>`;
+    $app.innerHTML = `<div class="card warn">${t("errorPrefix", { msg: esc(e.message) })}</div>`;
   }
   window.scrollTo(0, opts.keepScroll ? y : 0);
 }
 
+document.getElementById("langToggle").addEventListener("click", () => {
+  setLang(LANG === "zh" ? "en" : "zh");
+  renderStatus();
+  route({ keepScroll: true });
+});
 window.addEventListener("hashchange", () => route());
+applyStaticText();
 start();

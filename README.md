@@ -17,6 +17,7 @@
 - **离线**：可安装到手机主屏幕（PWA），数据存在手机上，断网照样看
 - **导出**：一条命令生成单个 HTML 文件，不需要服务器
 - **耐力赛换手**：每一圈记在实际开车的人名下
+- **中英文界面**：右上角一键切换，会记住你的选择；第一次打开时跟随浏览器语言
 
 ![电脑上查看](docs/screenshot-desktop.png)
 
@@ -36,12 +37,14 @@ cp config.example.json config.json   # Windows：copy config.example.json config
 ```json
 {
   "resultsDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Le Mans Ultimate\\UserData\\Log\\Results",
-  "playerNames": ["你的游戏名"]
+  "playerNames": ["你的游戏名"],
+  "language": "auto"
 }
 ```
 
 - `resultsDir`：游戏的成绩文件夹。游戏装在别的盘就改成对应路径（`\` 要写成 `\\`）。
 - `playerNames`：你在游戏里的名字，可以填多个。联机成绩里每台车都标成玩家，只能靠名字认出你。
+- `language`：命令行提示的语言，`auto`（跟随系统）、`zh` 或 `en`。网页的语言在页面右上角切换。
 
 然后：
 
@@ -118,6 +121,7 @@ npm run export -- D:\某个位置.html  # 指定输出位置
 ## 项目结构
 
 ```
+src/i18n.ts        命令行提示的中英文
 src/parser.ts      解析成绩 XML（session / 车 / 圈 / 判罚，重建无效圈）
 src/db.ts          SQLite 表结构（node:sqlite）
 src/importer.ts    写入数据库
@@ -125,6 +129,7 @@ src/dataset.ts     把数据库整理成一份完整数据，给网页和导出�
 src/server.ts      /api/data、/api/health
 src/main.ts        启动：导入 + 监听文件夹 + 网页
 src/export.ts      生成单文件 HTML
+public/i18n.js     网页的中英文文本和语言切换
 public/            网页（原生 JS + Chart.js）、Service Worker、manifest
 tests/             测试；fixtures 是真实成绩文件，车手名已匿名化
 ```
@@ -135,7 +140,9 @@ tests/             测试；fixtures 是真实成绩文件，车手名已匿名�
 
 欢迎提 Issue 和 PR。如果某个成绩文件解析得不对，最有用的是附上那个 XML 文件（可以先把车手名替换掉）。提交前请跑 `npm test` 和 `npm run typecheck`。
 
-一些可以做的方向：界面多语言、多类别（Hypercar / LMP2 / GT3）分开排名、实时遥测（共享内存）、和同场最快的人逐个分段对比。
+改动或新增界面文字时，要在 `public/i18n.js` 的 `zh` 和 `en` 里都加上同名条目，测试会检查两边是否一致。
+
+一些可以做的方向：更多语言、多类别（Hypercar / LMP2 / GT3）分开排名、实时遥测（共享内存）、和同场最快的人逐个分段对比。
 
 ## 许可证
 

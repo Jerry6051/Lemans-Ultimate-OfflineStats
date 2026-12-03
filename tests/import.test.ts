@@ -1,4 +1,3 @@
-// 导入数据库 → 生成数据集 → 导出 HTML
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -17,7 +16,6 @@ after(() => rmSync(dir, { recursive: true, force: true }));
 describe("导入", () => {
   const db = openDb(join(dir, "records.db"));
   const silent = () => {};
-  // 先导入，下面的测试都基于这次导入
   const firstImport = importPath(db, fixtures, ["Test Player"], silent);
 
   it("导入整个文件夹", () => {

@@ -1,0 +1,39 @@
+{
+  "name": "lmu-records",
+  "version": "0.1.0",
+  "description": "Le Mans Ultimate race history: auto-imports result files, offline-capable web viewer and single-file HTML export",
+  "keywords": [
+    "le-mans-ultimate",
+    "lmu",
+    "rfactor2",
+    "sim-racing",
+    "telemetry",
+    "race-results",
+    "pwa"
+  ],
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "tsx --disable-warning=ExperimentalWarning src/main.ts",
+    "import": "tsx --disable-warning=ExperimentalWarning src/import-cli.ts",
+    "typecheck": "tsc --noEmit",
+    "export": "tsx --disable-warning=ExperimentalWarning src/export-cli.ts",
+    "test": "tsx --disable-warning=ExperimentalWarning --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.2",
+    "chokidar": "^6.0.0",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE rF [
+<!ENTITY rFEnt "rFactor Entity">
+]>
+<rFactorXML version="1.0">
+<RaceResults>
+<Setting>Multiplayer</Setting>
+<ServerName></ServerName>
+<ClientFuelVisible>2</ClientFuelVisible>
+<PlayerFile>Settings</PlayerFile>
+<DateTime>1796241188</DateTime>
+<TimeString>2026/12/02 14:53:08</TimeString>
+<TrackVenue>Paul Ricard Circuit</TrackVenue>
+<TrackCourse>Paul Ricard - 3A</TrackCourse>
+<TrackEvent>Paul Ricard - 3A</TrackEvent>
+<TrackData>C:\Program Files (x86)\Steam\steamapps\common\Le Mans Ultimate\Installed\Locations\PaulRicard_2025\1.11\layout3A.mas</TrackData>
+<TrackLength>3752.4</TrackLength>
+<GameVersion>1.4200</GameVersion>
+<Dedicated>0</Dedicated>
+<ConnectionType upload="0" download="0">LAN</ConnectionType>
+<RaceLaps>0</RaceLaps>
+<RaceTime>60</RaceTime>
+<MechFailRate>1</MechFailRate>
+<DamageMult>100</DamageMult>
+<FuelMult>1</FuelMult>
+<TireMult>1</TireMult>
+<VehiclesAllowed>McLaren_720S_LMGT3_Evo,</VehiclesAllowed>
+<ParcFerme>3</ParcFerme>
+<FixedSetups>0</FixedSetups>
+<FreeSettings>63</FreeSettings>
+<FixedUpgrades>0</FixedUpgrades>
+<TireWarmers>1</TireWarmers>
+<Practice1>
+<DateTime>1796241190</DateTime>
+<TimeString>2026/12/02 14:53:10</TimeString>
+<Laps>2147483647</Laps>
+<Minutes>60</Minutes>
+<Stream>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3233.0">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3236.8">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3244.4">No Further Action</TrackLimits>
+<Score et="3254.6">Test Player(5) lap=0 point=1 t=-1.000 et=3254.624</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3276.9">No Further Action</TrackLimits>
+<Score et="3292.2">Test Player(5) lap=0 point=2 t=-1.000 et=3292.177</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3293.0">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3303.1">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3317.1">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3317.1">No Further Action</TrackLimits>
+<Score et="3322.4">Driver 01(6) lap=0 point=1 t=-1.000 et=3322.300</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3322.7">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3327.4">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3334.2">No Further Action</TrackLimits>
+<Score et="3339.6">Test Player(5) lap=1 point=0 t=-1.000 et=3339.577</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3357.4">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3358.2">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="0" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3358.2">No Further Action</TrackLimits>
+<Score et="3358.7">Driver 01(6) lap=0 point=2 t=-1.000 et=3358.660</Score>
+<Score et="3359.4">Test Player(5) lap=1 point=1 t=19.856 et=3359.433</Score>
+<Sector Driver="Test Player" ID="5" Sector="1" Class="GT3" et="3359.5">Test Player(5) set new best for sector 1</Sector>
+<Incident et="3386.2">Driver 02(7) reported contact (217.13) with Immovable</Incident>
+<Score et="3392.5">Driver 01(6) lap=1 point=0 t=-1.000 et=3392.420</Score>
+<Score et="3397.5">Test Player(5) lap=1 point=2 t=-1.000 et=3397.506</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3398.1">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3409.5">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3409.5">No Further Action</TrackLimits>
+<Sector Driver="Driver 01" ID="6" Sector="1" Class="GT3" et="3411.6">Driver 01(6) set new best for sector 1</Sector>
+<Score et="3411.6">Driver 01(6) lap=1 point=1 t=19.104 et=3411.520</Score>
+<Score et="3419.2">Driver 02(7) lap=0 point=1 t=-1.000 et=3419.120</Score>
+<TrackLimits Driver="Driver 02" ID="7" Lap="0" WarningPoints="2.5" CurrentPoints="2.5" Resolution="5" et="3419.5">Invalid Lap Cut Track</TrackLimits>
+<TrackLimits Driver="Driver 02" ID="7" Lap="0" WarningPoints="2.5" CurrentPoints="2.5" Resolution="5" et="3419.5">Invalid Lap Cut Track</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="1" WarningPoints="0.25" CurrentPoints="0.25" Resolution="5" et="3438.1">Invalid Lap Cut Track</TrackLimits>
+<Score et="3442.3">Test Player(5) lap=2 point=0 t=-1.000 et=3442.250</Score>
+<Score et="3445.9">Driver 01(6) lap=1 point=2 t=-1.000 et=3445.840</Score>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3446.2">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3446.2">No Further Action</TrackLimits>
+<TrackLimits Driver="Test Player" ID="5" Lap="2" WarningPoints="0" CurrentPoints="0.25" Resolution="7" et="3454.6">No Further Action</TrackLimits>
+<Score et="3455.3">Driver 02(7) lap=0 point=2 t=-1.000 et=3455.280</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="2" WarningPoints="0" CurrentPoints="0.25" Resolution="7" et="3462.6">No Further Action</TrackLimits>
+<Score et="3463.0">Test Player(5) lap=2 point=1 t=-1.000 et=3463.031</Score>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3467.5">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="1" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3467.5">No Further Action</TrackLimits>
+<Score et="3478.2">Driver 01(6) lap=2 point=0 t=85.778 et=3478.180</Score>
+<Score et="3489.8">Driver 02(7) lap=1 point=0 t=-1.000 et=3489.780</Score>
+<TrackLimits Driver="Test Player" ID="5" Lap="2" WarningPoints="0.5" CurrentPoints="0.75" Resolution="5" et="3493.7">Invalid Lap Cut Track</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="2" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3495.1">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="2" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3495.1">No Further Action</TrackLimits>
+<Sector Driver="Driver 01" ID="6" Sector="1" Class="GT3" et="3496.9">Driver 01(6) set new best for sector 1</Sector>
+<Score et="3496.9">Driver 01(6) lap=2 point=1 t=18.662 et=3496.860</Score>
+<Score et="3497.1">Test Player(5) lap=2 point=2 t=-1.000 et=3497.109</Score>
+<Score et="3509.9">Driver 02(7) lap=1 point=1 t=20.110 et=3509.900</Score>
+<TrackLimits Driver="Driver 01" ID="6" Lap="2" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3519.5">No Further Action</TrackLimits>
+<TrackLimits Driver="Driver 01" ID="6" Lap="2" WarningPoints="0" CurrentPoints="0" Resolution="7" et="3519.5">No Further Action</TrackLimits>
+<Sector Driver="Driver 01" ID="6" Sector="2" Class="GT3" et="3531.3">Driver 01(6) set new best for sector 2</Sector>
+<Score et="3531.3">Driver 01(6) lap=2 point=2 t=53.051 et=3531.240</Score>
+<Score et="3534.8">Test Player(5) lap=3 point=0 t=-1.000 et=3534.788</Score>
+<Score et="3534.8">Test Player(5) lap=3 point=1 t=-1.000 et=3534.788</Score>
+<Score et="3534.8">Test Player(5) lap=3 point=2 t=-1.000 et=3534.788</Score>
+<Score et="3534.8">Test Player(5) lap=4 point=0 t=-1.000 et=3534.788</Score>
+</Stream>
+<MostLapsCompleted>4</MostLapsCompleted>
+<Driver>
+<Name>Driver 01</Name>
+<Connected>1</Connected>
+<VehFile>85_25_IRON71169233.VEH</VehFile>
+<UpgradeCode>5bad1a00 00000000 00000000 00000000</UpgradeCode>
+<VehName>Iron Dames 2025 #85:LM</VehName>
+<Category>WEC 2025, GT3, Porsche 911 GT3 R LMGT3</Category>
+<CarType>Porsche 911 GT3 R LMGT3</CarType>
+<CarClass>GT3</CarClass>
+<CarNumber>85</CarNumber>
+<TeamName>Iron Dames</TeamName>
+<isPlayer>1</isPlayer>
+<ServerScored>1</ServerScored>
+<Position>1</Position>
+<ClassPosition>1</ClassPosition>
+<LapRankIncludingDiscos>6</LapRankIncludingDiscos>
+<Lap num="1" p="2" et="--.---" topspeed="237.83" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Lap num="2" p="1" et="3392.4199" s1="19.1035" topspeed="249.99" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">85.7776</Lap>
+<BestLapTime>85.7776</BestLapTime>
+<Laps>2</Laps>
+<Pitstops>0</Pitstops>
+<FinishStatus>None</FinishStatus>
+<ControlAndAids startLap="1" endLap="2">PlayerControl,Clutch,AutoBlip</ControlAndAids>
+</Driver>
+<Driver>
+<Name>Test Player</Name>
+<Connected>1</Connected>
+<VehFile>10_26_GARA16926271.VEH</VehFile>
+<UpgradeCode>b65a3500 00000000 00000000 00000000</UpgradeCode>
+<VehName>Garage 59 2026 #10:LM</VehName>
+<Category>WEC 2026, GT3, McLaren 720S LMGT3 Evo</Category>
+<CarType>McLaren 720S LMGT3 Evo</CarType>
+<CarClass>GT3</CarClass>
+<CarNumber>10</CarNumber>
+<TeamName>Garage 59</TeamName>
+<isPlayer>1</isPlayer>
+<ServerScored>1</ServerScored>
+<Position>2</Position>
+<ClassPosition>2</ClassPosition>
+<LapRankIncludingDiscos>6</LapRankIncludingDiscos>
+<Lap num="1" p="1" et="--.---" topspeed="250.90" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Lap num="2" p="1" et="3339.5801" s1="19.8564" topspeed="249.74" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Lap num="3" p="2" et="3442.2600" topspeed="252.70" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Lap num="4" p="2" et="3534.7878" topspeed="0.00" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Laps>4</Laps>
+<Pitstops>0</Pitstops>
+<FinishStatus>None</FinishStatus>
+<ControlAndAids startLap="1" endLap="3">PlayerControl,AutoShift=3,Clutch,AutoLift,AutoBlip</ControlAndAids>
+<ControlAndAids startLap="4" endLap="4">UnknownControl</ControlAndAids>
+<Swap startLap="1" endLap="1">Teammate AI</Swap>
+<Swap startLap="2" endLap="4">Test Player</Swap>
+</Driver>
+<Driver>
+<Name>Driver 02</Name>
+<Connected>1</Connected>
+<VehFile>63_26_IRON64614378.VEH</VehFile>
+<UpgradeCode>b65a3500 00000000 00000000 00000000</UpgradeCode>
+<VehName>Iron Lynx 2026 #63:ELMS</VehName>
+<Category>ELMS 2026, GT3, Mercedes-AMG LMGT3</Category>
+<CarType>Mercedes-AMG LMGT3</CarType>
+<CarClass>GT3</CarClass>
+<CarNumber>63</CarNumber>
+<TeamName>Iron Lynx</TeamName>
+<isPlayer>1</isPlayer>
+<ServerScored>1</ServerScored>
+<Position>3</Position>
+<ClassPosition>3</ClassPosition>
+<LapRankIncludingDiscos>6</LapRankIncludingDiscos>
+<Lap num="1" p="3" et="--.---" topspeed="242.34" fcompound="0,Medium" rcompound="0,Medium" FL="0,Medium" FR="0,Medium" RL="0,Medium" RR="0,Medium">--.----</Lap>
+<Laps>1</Laps>
+<Pitstops>0</Pitstops>
+<FinishStatus>None</FinishStatus>
+<ControlAndAids startLap="1" endLap="1">PlayerControl,ABS=1,Clutch,AutoBlip</ControlAndAids>
+</Driver>
+<Driver>
+<Name>Driver 03</Name>
+<Connected>1</Connected>
+<VehFile>21_26_AFCO31910023.VEH</VehFile>
+<UpgradeCode>b65a3500 00000000 00000000 00000000</UpgradeCode>
+<VehName>Vista AF Corse 2026 #21:LM</VehName>
+<Category>WEC 2026, GT3, Ferrari 296 LMGT3 Evo</Category>
+<CarType>Ferrari 296 LMGT3 Evo</CarType>
+<CarClass>GT3</CarClass>
+<CarNumber>21</CarNumber>
+<TeamName>Vista AF Corse</TeamName>
+<isPlayer>1</isPlayer>
+<ServerScored>1</ServerScored>
+<Position>4</Position>
+<ClassPosition>4</ClassPosition>
+<LapRankIncludingDiscos>6</LapRankIncludingDiscos>
+<Laps>0</Laps>
+<Pitstops>0</Pitstops>
+<FinishStatus>None</FinishStatus>
+</Driver>
+<Driver>
+<Name>Driver 04</Name>
+<Connected>1</Connected>
+<VehFile>85_25_IRON71169233.VEH</VehFile>
+<UpgradeCode>5bad1a00 00000000 00000000 00000000</UpgradeCode>
+<VehName>Iron Dames 2025 #85:LM</VehName>
+<Category>WEC 2025, GT3, Porsche 911 GT3 R LMGT3</Category>
+<CarType>Porsche 911 GT3 R LMGT3</CarType>
+<CarClass>GT3</CarClass>
+<CarNumber>85</CarNumber>
+<TeamName>Iron Dames</TeamName>
+<isPlayer>1</isPlayer>
+<ServerScored>1</ServerScored>
+<Position>5</Position>
+<ClassPosition>5</ClassPosition>
+<LapRankIncludingDiscos>6</LapRankIncludingDiscos>
+<Laps>0</Laps>
+<Pitstops>0</Pitstops>
+<FinishStatus>None</FinishStatus>
+</Driver>
+</Practice1>
+</RaceResults>
+</rFactorXML>
